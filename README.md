@@ -7,6 +7,7 @@ Unraid Community Applications templates maintained by SkyThes.
 | [`vaultls.xml`](./vaultls.xml) | [VaulTLS](https://github.com/7ritn/VaulTLS) | Selfhostable web app for managing mTLS certificates |
 | [`z2m-device-tracker.xml`](./z2m-device-tracker.xml) | [Z2M Device Tracker](https://github.com/tempus2016/z2m-device-tracker) | History, health and alerts for every Zigbee2MQTT device |
 | [`tessera.xml`](./tessera.xml) | [Tessera Screen Manager](https://github.com/MaxGramser/homeassistant_espscreen) | Design and flash ESP32 touch panels for Home Assistant |
+| [`screentinker.xml`](./screentinker.xml) | [ScreenTinker](https://github.com/screentinker/screentinker) | Open-source digital signage management for TVs, displays and kiosks |
 
 ---
 
@@ -161,9 +162,52 @@ To flash a screen over USB, add a **Device** entry (e.g. `/dev/ttyUSB0`) to the 
 
 ---
 
+# ScreenTinker Unraid Template
+
+Template for [ScreenTinker](https://github.com/screentinker/screentinker) — open-source digital signage management software. Control content on TVs, displays and kiosks from anywhere.
+
+## Installation
+
+1. Download [`screentinker.xml`](./screentinker.xml) from this repo.
+2. Copy it to `/boot/config/plugins/dockerMan/templates-user/` on your Unraid server.
+3. In the Unraid WebGUI, go to **Docker → Add Container → Template** and select **ScreenTinker**.
+
+Open the WebUI and **register**: with `SELF_HOSTED=true` the first account becomes the platform admin and there is no billing.
+
+## Configuration
+
+| Variable | Required | Description |
+|---|---|---|
+| `SELF_HOSTED` | ✅ Yes | Keep at `true`: first user is admin, no billing |
+| `APP_URL` | Optional | Public URL, used in emailed links (verification, reset, invites) |
+| `DISABLE_REGISTRATION` | Optional | `true` blocks new accounts. Set it once your accounts exist |
+| `DISABLE_HOMEPAGE` | Optional | `true` redirects `/` to the app instead of the landing page |
+| `MAX_FILE_SIZE` | Optional | Largest upload (default `500MB`). A reverse proxy has its own limit |
+| `OUTBOUND_ALLOW_HOSTS` | Optional | Private-network hosts/CIDRs the server may fetch (calendars, data sources, webhooks). Refused by default |
+
+> ⚠️ **Unraid quirk:** optional variables left blank are still passed to the container as empty strings. Delete the `APP_URL` and `OUTBOUND_ALLOW_HOSTS` rows entirely if you don't use them. Leave `JWT_SECRET` out: one is generated on first boot and stored in the data volume.
+
+### Volume
+
+| Container Path | Purpose |
+|---|---|
+| `/data` | SQLite database (`db/`), uploaded content (`uploads/`) and the generated JWT secret (`certs/`). Back up the whole folder |
+
+### Port
+
+| Container Port | Purpose |
+|---|---|
+| `3001` | Web UI, player and device API. Plain HTTP: put a TLS-terminating reverse proxy in front of it if you expose it outside your LAN |
+
+The template uses the `latest` tag; pin a release tag in the Repository field for predictable upgrades. The optional go2rtc live-video sidecar and the one-click updater (needs `docker.sock`) are not part of this template.
+
+Locked out of the admin account: `docker exec ScreenTinker node ../scripts/reset-admin.js`
+
+---
+
 ## License
 
-This repository (the Unraid template files) is licensed under [MIT](./LICENSE). VaulTLS is licensed under [GPL-3.0](https://github.com/7ritn/VaulTLS/blob/main/LICENSE); Z2M Device Tracker is licensed under [MIT](https://github.com/tempus2016/z2m-device-tracker/blob/main/LICENSE). See the [Tessera repository](https://github.com/MaxGramser/homeassistant_espscreen/blob/main/LICENSE) for Tessera's license.
+This repository (the Unraid template files) is licensed under [MIT](./LICENSE). VaulTLS is licensed under [GPL-3.0](https://github.com/7ritn/VaulTLS/blob/main/LICENSE); Z2M Device Tracker is licensed under [MIT](https://github.com/tempus2016/z2m-device-tracker/blob/main/LICENSE). See the [Tessera repository](https://github.com/MaxGramser/homeassistant_espscreen/blob/main/LICENSE) for Tessera's license. ScreenTinker is licensed under [MIT](https://github.com/screentinker/screentinker/blob/main/LICENSE).
 
 ## Support
 
@@ -171,3 +215,4 @@ This repository (the Unraid template files) is licensed under [MIT](./LICENSE). 
 - VaulTLS application issues: [7ritn/VaulTLS issues](https://github.com/7ritn/VaulTLS/issues)
 - Z2M Device Tracker application issues: [tempus2016/z2m-device-tracker issues](https://github.com/tempus2016/z2m-device-tracker/issues)
 - Tessera application issues: [MaxGramser/homeassistant_espscreen issues](https://github.com/MaxGramser/homeassistant_espscreen/issues)
+- ScreenTinker application issues: [screentinker/screentinker issues](https://github.com/screentinker/screentinker/issues)

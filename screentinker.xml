@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>ScreenTinker</Name>
+  <Repository>ghcr.io/screentinker/screentinker:latest</Repository>
+  <Registry>https://github.com/screentinker/screentinker/pkgs/container/screentinker</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/screentinker/screentinker/issues</Support>
+  <Project>https://github.com/screentinker/screentinker</Project>
+  <Overview>ScreenTinker is open-source digital signage management software. Control content on TVs, displays and kiosks from anywhere: upload media, build playlists, schedule them and push them to your screens (Android, web player, Raspberry Pi and more).&#13;
+&#13;
+FIRST START: open the WebUI and register. With SELF_HOSTED=true the first account you create becomes the platform admin and there is no billing.&#13;
+&#13;
+HTTP ONLY: the container serves plain HTTP on port 3001 and has no TLS. Put it behind a TLS-terminating reverse proxy if you expose it outside your LAN. If you upload large files through a reverse proxy, its upload limit must be at least MAX_FILE_SIZE (for nginx: client_max_body_size).&#13;
+&#13;
+DATA: everything that must survive an upgrade lives in /data: the SQLite database (db/), uploaded content (uploads/) and the generated JWT secret (certs/). Back up the whole Data path. Leave JWT_SECRET unset: one is generated on first boot. Changing it later signs everyone out and makes saved secrets unreadable.&#13;
+&#13;
+OPTIONAL VARIABLES: Unraid passes blank variables to the container as empty strings. Delete the rows you do not use (APP_URL, OUTBOUND_ALLOW_HOSTS) instead of leaving them empty.&#13;
+&#13;
+LAN TARGETS: by default the server refuses to fetch private-network addresses (calendars, data sources, webhooks). Add the hosts, IPs or CIDRs it may reach to OUTBOUND_ALLOW_HOSTS (for example 192.168.1.0/24).&#13;
+&#13;
+LOCKED OUT: run in the Unraid terminal: docker exec ScreenTinker node ../scripts/reset-admin.js&#13;
+&#13;
+VERSION: this template uses the latest tag. For predictable upgrades pin a release tag in the Repository field (for example ghcr.io/screentinker/screentinker:3.2.6).&#13;
+&#13;
+Not included: the optional go2rtc sidecar for sub-second live video and the one-click updater (it needs docker.sock). Both need their own containers; see the upstream docs.&#13;
+&#13;
+Template issues go to the unraid-templates repo; application issues go to the upstream ScreenTinker repo.</Overview>
+  <Category>Tools: Network:Web</Category>
+  <WebUI>http://[IP]:[PORT:3001]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/SkyThes/unraid-templates/main/screentinker.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/SkyThes/unraid-templates/main/icons/screentinker.png</Icon>
+  <ExtraParams>--init</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="WebUI port" Target="3001" Default="3001" Mode="tcp" Description="Web interface, player and device API (plain HTTP). Screens connect to this port too." Type="Port" Display="always" Required="true" Mask="false">3001</Config>
+  <Config Name="Data path" Target="/data" Default="/mnt/user/appdata/screentinker" Mode="rw" Description="Database, uploaded content and the generated JWT secret. Back this up. Container path must stay /data." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/screentinker</Config>
+  <Config Name="SELF_HOSTED" Target="SELF_HOSTED" Default="true" Mode="" Description="true = self-hosted mode: the first registered user becomes admin and there is no billing." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="APP_URL (optional)" Target="APP_URL" Default="" Mode="" Description="Optional. Your public URL, e.g. https://signage.example.com. Used in emailed links (verification, password reset, invites). Delete this row if unused; a blank value is passed as an empty string." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="DISABLE_REGISTRATION" Target="DISABLE_REGISTRATION" Default="false" Mode="" Description="true = block creation of new accounts. Setting up the first user on an empty database is still allowed. Set to true after you have created your accounts." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="DISABLE_HOMEPAGE" Target="DISABLE_HOMEPAGE" Default="false" Mode="" Description="true = redirect / straight to the app instead of the marketing landing page. Useful for internal-only installs." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="MAX_FILE_SIZE" Target="MAX_FILE_SIZE" Default="500MB" Mode="" Description="Largest upload the server accepts. Bytes or a suffix such as 2GB. A reverse proxy has its own limit that must be at least this high." Type="Variable" Display="advanced" Required="false" Mask="false">500MB</Config>
+  <Config Name="OUTBOUND_ALLOW_HOSTS (optional)" Target="OUTBOUND_ALLOW_HOSTS" Default="" Mode="" Description="Optional. Comma-separated hosts, *.suffixes, IPs or CIDRs on your private network that the server may fetch (calendars, data sources, webhooks), e.g. 192.168.1.0/24. Private ranges are refused by default. Delete this row if unused." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
