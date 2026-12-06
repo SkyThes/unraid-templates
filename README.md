@@ -5,7 +5,7 @@ Unraid Community Applications templates maintained by SkyThes.
 | Template | App | Description |
 |---|---|---|
 | [`vaultls.xml`](./vaultls.xml) | [VaulTLS](https://github.com/7ritn/VaulTLS) | Selfhostable web app for managing mTLS certificates |
-| [`z2m-device-tracker.xml`](./z2m-device-tracker.xml) | [Z2M Device Tracker](https://github.com/tempus2016/z2m-device-tracker) | History, health and alerts for every Zigbee2MQTT device |
+| [`z2m-device-tracker.xml`](./z2m-device-tracker.xml) | [Shepherd](https://github.com/tempus2016/z2m-device-tracker) (formerly Z2M Device Tracker) | History, health and alerts for every Zigbee2MQTT device |
 | [`tessera.xml`](./tessera.xml) | [Tessera Screen Manager](https://github.com/MaxGramser/homeassistant_espscreen) | Design and flash ESP32 touch panels for Home Assistant |
 | [`screentinker.xml`](./screentinker.xml) | [ScreenTinker](https://github.com/screentinker/screentinker) | Open-source digital signage management for TVs, displays and kiosks |
 
@@ -72,15 +72,15 @@ It's recommended to run VaulTLS behind a reverse proxy for TLS termination rathe
 
 ---
 
-# Z2M Device Tracker Unraid Template
+# Shepherd Unraid Template
 
-Template for [Z2M Device Tracker](https://github.com/tempus2016/z2m-device-tracker) — history, health, alerts, network map and battery tracking for every Zigbee2MQTT device. This is the standalone Docker version of the Home Assistant app, for Home Assistant Container setups (no App store).
+Template for [Shepherd](https://github.com/tempus2016/z2m-device-tracker) (formerly Z2M Device Tracker) — history, health, alerts, network map and battery tracking for every Zigbee2MQTT device. This is the standalone Docker version of the Home Assistant app, for Home Assistant Container setups (no App store).
 
 ## Installation
 
 1. Download [`z2m-device-tracker.xml`](./z2m-device-tracker.xml) from this repo.
 2. Copy it to `/boot/config/plugins/dockerMan/templates-user/` on your Unraid server.
-3. In the Unraid WebGUI, go to **Docker → Add Container → Template** and select **z2m-device-tracker**.
+3. In the Unraid WebGUI, go to **Docker → Add Container → Template** and select **Shepherd**.
 
 ## Configuration
 
@@ -94,6 +94,7 @@ Template for [Z2M Device Tracker](https://github.com/tempus2016/z2m-device-track
 | `HA_TOKEN` | ✅ Yes | Long-lived access token (HA profile → Security) |
 | `TZ` | Optional | Time zone, e.g. `Europe/Amsterdam` |
 | `MQTT_SSL` / `MQTT_SSL_VERIFY` | Optional | MQTT over TLS, and whether to verify the certificate |
+| `TRUSTED_PROXIES` | Optional | Address or network of your reverse proxy, so wrong-password limits count each visitor |
 
 ### Volumes
 
@@ -108,7 +109,7 @@ Template for [Z2M Device Tracker](https://github.com/tempus2016/z2m-device-track
 |---|---|
 | `8099` | Web UI |
 
-The optional HACS integration needs the app URL and an API token: run `docker exec z2m-device-tracker cat /data/api_token`.
+The optional HACS integration needs the app URL and an API token: run `docker exec Shepherd cat /data/api_token`.
 
 ---
 
@@ -207,12 +208,12 @@ Locked out of the admin account: `docker exec ScreenTinker node ../scripts/reset
 
 ## License
 
-This repository (the Unraid template files) is licensed under [MIT](./LICENSE). VaulTLS is licensed under [GPL-3.0](https://github.com/7ritn/VaulTLS/blob/main/LICENSE); Z2M Device Tracker is licensed under [MIT](https://github.com/tempus2016/z2m-device-tracker/blob/main/LICENSE). See the [Tessera repository](https://github.com/MaxGramser/homeassistant_espscreen/blob/main/LICENSE) for Tessera's license. ScreenTinker is licensed under [MIT](https://github.com/screentinker/screentinker/blob/main/LICENSE).
+This repository (the Unraid template files) is licensed under [MIT](./LICENSE). VaulTLS is licensed under [GPL-3.0](https://github.com/7ritn/VaulTLS/blob/main/LICENSE); Shepherd is licensed under [MIT](https://github.com/tempus2016/z2m-device-tracker/blob/main/LICENSE). See the [Tessera repository](https://github.com/MaxGramser/homeassistant_espscreen/blob/main/LICENSE) for Tessera's license. ScreenTinker is licensed under [MIT](https://github.com/screentinker/screentinker/blob/main/LICENSE).
 
 ## Support
 
 - Template issues: open an issue in this repo
 - VaulTLS application issues: [7ritn/VaulTLS issues](https://github.com/7ritn/VaulTLS/issues)
-- Z2M Device Tracker application issues: [tempus2016/z2m-device-tracker issues](https://github.com/tempus2016/z2m-device-tracker/issues)
+- Shepherd application issues: [tempus2016/z2m-device-tracker issues](https://github.com/tempus2016/z2m-device-tracker/issues)
 - Tessera application issues: [MaxGramser/homeassistant_espscreen issues](https://github.com/MaxGramser/homeassistant_espscreen/issues)
 - ScreenTinker application issues: [screentinker/screentinker issues](https://github.com/screentinker/screentinker/issues)

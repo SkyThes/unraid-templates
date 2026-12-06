@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>z2m-device-tracker</Name>
+  <Name>Shepherd</Name>
   <Repository>ghcr.io/tempus2016/z2m-device-tracker:latest</Repository>
   <Registry>https://github.com/tempus2016/z2m-device-tracker/pkgs/container/z2m-device-tracker</Registry>
   <Network>bridge</Network>
@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/tempus2016/z2m-device-tracker/issues</Support>
   <Project>https://github.com/tempus2016/z2m-device-tracker</Project>
-  <Overview>History, health and alerts for every Zigbee2MQTT device: network map, battery tracking and issue detection. Listens to Zigbee2MQTT over MQTT and stores the history locally. Standalone Docker version of the Home Assistant app, for Home Assistant Container setups without an App store. Requires an MQTT broker, a Home Assistant long-lived access token and a UI password (8+ characters).</Overview>
+  <Overview>Shepherd (formerly Z2M Device Tracker): history, health and alerts for every Zigbee2MQTT, ZHA and Matter device, with network map, battery tracking and issue detection. Listens to Zigbee2MQTT over MQTT and stores the history locally. Standalone Docker version of the Home Assistant app, for Home Assistant Container setups without an App store. Requires an MQTT broker, a Home Assistant long-lived access token and a UI password (8+ characters).</Overview>
   <Category>HomeAutomation: Tools:</Category>
   <WebUI>http://[IP]:[PORT:8099]/</WebUI>
   <Icon>https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/z2m_tracker/icon.png</Icon>
@@ -46,4 +46,7 @@
   <!-- Optional: MQTT over TLS -->
   <Config Name="MQTT_SSL" Target="MQTT_SSL" Default="false" Mode="" Description="Set to 'true' to connect to the MQTT broker over TLS" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="MQTT_SSL_VERIFY" Target="MQTT_SSL_VERIFY" Default="true" Mode="" Description="Set to 'false' to skip TLS certificate verification (e.g. self-signed broker certificate)" Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <!-- Optional: reverse proxy address, so wrong-password limits count each visitor -->
+  <Config Name="TRUSTED_PROXIES" Target="TRUSTED_PROXIES" Default="" Mode="" Description="Optional: address or network of your reverse proxy (e.g. 192.168.1.5), so wrong-password limits count each visitor. Remove if not needed" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>
